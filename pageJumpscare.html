@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️⚠️⚠️</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pageJumpscare.css">
+</head>
+<body class="pageJumpscare">
+    <!-- Container do vídeo jumpscare -->
+    <div class="video-container" id="videoContainer">
+        <video class="jumpscare-video" id="jumpscareVideo" preload="auto" playsinline>
+            <source src="images/jumpscare.mp4" type="video/mp4">
+            Seu navegador não suporta vídeos.
+        </video>
+    </div>
+    
+    <!-- Loading discreto -->
+    <div class="loading" id="loading">...</div>
+    
+    <!-- Conteúdo após o vídeo (4 segundos) -->
+    <div class="content-after-video" id="contentAfterVideo" style="display: none;">
+        <div class="jumpscare-box">
+            <h1 class="jumpscare-text">YES!!!</h1>
+            <p class="jumpscare-sub">You know you only got one option...</p>
+            <button class="btn-yes-big" onclick="goToYes()">YES</button>
+            <button class="btn-rickroll" onclick="goToRickRoll()">no</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        (function() {
+            const videoContainer = document.getElementById('videoContainer');
+            const video = document.getElementById('jumpscareVideo');
+            const loading = document.getElementById('loading');
+            const contentAfterVideo = document.getElementById('contentAfterVideo');
+            
+            console.log("🎬 INICIANDO JUMPSCARE (4 segundos)");
+            
+            // Força o vídeo a começar do início
+            video.currentTime = 0;
+            video.load();
+            
+            video.addEventListener('loadeddata', function() {
+                console.log("✅ Vídeo carregado");
+                
+                video.muted = false;
+                video.volume = 1.0;
+                
+                let playPromise = video.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        console.log("✅ Vídeo tocando!");
+                        videoContainer.classList.add('active');
+                        loading.style.display = 'none';
+                        
+                    }).catch(error => {
+                        console.log("❌ Erro no play:", error);
+                        
+                        // Tentativa com mutado primeiro
+                        video.muted = true;
+                        video.play().then(() => {
+                            console.log("✅ Tocando mutado");
+                            videoContainer.classList.add('active');
+                            loading.style.display = 'none';
+                            
+                            setTimeout(() => {
+                                video.muted = false;
+                                console.log("🔊 Som ativado!");
+                            }, 100);
+                        });
+                    });
+                }
+            });
+            
+            // QUANDO O VÍDEO ATINGIR 4 SEGUNDOS (não 5)
+            video.addEventListener('timeupdate', function() {
+                if (video.currentTime >= 4.0) {  // MUDADO PARA 4.0
+                    console.log("⏱️ 4 segundos! Mostrando conteúdo");
+                    video.pause();
+                    videoContainer.classList.remove('active');
+                    contentAfterVideo.style.display = 'flex';
+                }
+            });
+            
+            // Garantia: se o vídeo acabar antes, também mostra
+            video.addEventListener('ended', function() {
+                console.log("⏱️ Vídeo terminou");
+                videoContainer.classList.remove('active');
+                contentAfterVideo.style.display = 'flex';
+            });
+            
+            // Timeout de segurança (5 segundos no máximo)
+            setTimeout(() => {
+                if (!contentAfterVideo.style.display || contentAfterVideo.style.display === 'none') {
+                    console.log("⏰ Timeout de segurança");
+                    video.pause();
+                    videoContainer.classList.remove('active');
+                    contentAfterVideo.style.display = 'flex';
+                }
+            }, 5000); // 5 segundos no total (um segundo extra de segurança)
+            
+        })();
+    </script>
+</body>
+</html>

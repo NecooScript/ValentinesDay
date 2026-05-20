@@ -1,0 +1,190 @@
+/* Página Jumpscare */
+.pageJumpscare body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.pageJumpscare body::before {
+    background-color: rgba(0, 0, 0, 0.95);
+}
+
+/* Container do vídeo */
+.pageJumpscare .video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    display: none;
+}
+
+.pageJumpscare .video-container.active {
+    display: block;
+}
+
+.pageJumpscare .jumpscare-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Loading discreto */
+.pageJumpscare .loading {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #330000;
+    font-size: 2rem;
+    font-family: 'Courier New', monospace;
+    z-index: 1500;
+    opacity: 0.3;
+}
+
+/* Conteúdo após vídeo */
+.pageJumpscare .content-after-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    z-index: 2000;
+}
+
+.pageJumpscare .jumpscare-box {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(2px);
+    border-radius: 20px;
+    border: 3px solid red;
+    animation: flashWhite 0.1s infinite; /* ALTERADO AQUI */
+    position: relative;
+}
+
+/* NOVA ANIMAÇÃO: Flash entre PRETO e BRANCO */
+@keyframes flashWhite {
+    0% { 
+        background: rgba(0, 0, 0, 0.9); 
+        border-color: red;
+    }
+    50% { 
+        background: rgba(255, 255, 255, 0.9); 
+        border-color: white;
+    }
+    100% { 
+        background: rgba(0, 0, 0, 0.9); 
+        border-color: red;
+    }
+}
+
+.pageJumpscare .jumpscare-text {
+    color: red;
+    font-size: 8rem;
+    text-shadow: 0 0 30px red;
+    margin-bottom: 2rem;
+    animation: shake 0.5s infinite;
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px); }
+    25% { transform: translate(-1px, -2px); }
+    50% { transform: translate(-3px, 0px); }
+    75% { transform: translate(3px, 2px); }
+    100% { transform: translate(1px, -1px); }
+}
+
+.pageJumpscare .jumpscare-sub {
+    color: #8b0000;
+    font-size: 2rem;
+    margin-bottom: 3rem;
+    font-family: 'Courier New', monospace;
+    animation: flicker 1s infinite;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.pageJumpscare .btn-yes-big {
+    background: red;
+    color: white;
+    font-size: 3rem;
+    padding: 1.5rem 5rem;
+    border: 3px solid white;
+    animation: pulse 1s infinite;
+    cursor: pointer;
+    margin-bottom: 2rem;
+    border-radius: 80px;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 50px red; }
+    50% { transform: scale(1.1); box-shadow: 0 0 100px red; }
+    100% { transform: scale(1); box-shadow: 0 0 50px red; }
+}
+
+.pageJumpscare .btn-yes-big:hover {
+    transform: scale(1.2);
+    background: #ff3333;
+}
+
+/* Mini botão NÃO - Rick Roll */
+.pageJumpscare .btn-rickroll {
+    background: transparent;
+    color: #330000;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid #330000;
+    border-radius: 3px;
+    cursor: pointer;
+    opacity: 0.3;
+    transition: all 0.3s ease;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    z-index: 3000;
+}
+
+.pageJumpscare .btn-rickroll:hover {
+    opacity: 1;
+    background: #660000;
+    color: white;
+    border-color: red;
+    transform: scale(1.1);
+}
+
+/* Sangue escorrendo */
+.pageJumpscare .jumpscare-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, transparent 80%, rgba(139, 0, 0, 0.3) 100%);
+    pointer-events: none;
+    border-radius: 20px;
+}
+
+@media (max-width: 768px) {
+    .pageJumpscare .jumpscare-text {
+        font-size: 5rem;
+    }
+    
+    .pageJumpscare .jumpscare-sub {
+        font-size: 1.5rem;
+    }
+    
+    .pageJumpscare .btn-yes-big {
+        font-size: 2rem;
+        padding: 1rem 3rem;
+    }
+}

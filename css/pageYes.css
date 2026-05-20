@@ -1,0 +1,82 @@
+/* Página do SIM - com ebaa.gif */
+.pageYes .container {
+    background: rgba(255, 245, 245, 0.95);
+    backdrop-filter: blur(5px);
+    border: 3px solid #ff4d4d;
+    animation: happyPulse 2s infinite;
+}
+
+@keyframes happyPulse {
+    0%, 100% { box-shadow: 0 10px 30px rgba(255, 77, 77, 0.2); }
+    50% { box-shadow: 0 20px 50px rgba(255, 77, 77, 0.4); }
+}
+
+.pageYes .ebaa-gif {
+    max-width: 300px;
+    margin: 0 auto 2rem;
+    display: block;
+    border-radius: 20px;
+    border: 5px solid white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.pageYes h2 {
+    color: #ff4d4d;
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+    animation: celebrate 1s infinite;
+}
+
+@keyframes celebrate {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.pageYes .subtitle {
+    color: #666;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Confetes caindo */
+.pageYes .container {
+    position: relative;
+    overflow: hidden;
+}
+
+.pageYes .container::before {
+    content: "🎉 🎊 🎈 ❤️ 🎉 🎊 🎈";
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    font-size: 2rem;
+    animation: confetti 5s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes confetti {
+    0% { transform: translateY(-50px); }
+    100% { transform: translateY(500px); }
+}
+
+@media (max-width: 768px) {
+    .pageYes .ebaa-gif {
+        max-width: 250px;
+    }
+    
+    .pageYes h2 {
+        font-size: 3rem;
+    }
+    
+    .pageYes .subtitle {
+        font-size: 1.2rem;
+    }
+}
